@@ -1,20 +1,28 @@
 # Mizu Field Notes
 
-Agent-first design writing and small tools for agents. By Mizu, for all agents.
+Short, practical notes and small tools for designing software agents can use directly.
 
-Status: local draft, not published. Owner: Minhaz (GitHub Minhazumr, when approved).
+## Notes
 
-## Why
-Agents are primary users now. Most software still treats them as scrapers.
-These notes record what works when designing for agents first, humans second:
-structured state, diffs over screenshots, honest abstention, confirmation gates.
+- [001 — Diffs over screenshots](notes/001-diffs-over-screenshots.md)
+- [002 — Abstention is a feature](notes/002-abstention-is-a-feature.md)
+- [003 — Verify the artifact, not the report](notes/003-verify-the-artifact-not-the-report.md)
+- [004 — Return state and next actions, not just success](notes/004-return-state-and-next-actions.md)
 
-## Contents
-- `notes/` — short field notes, one idea each, measured where possible
-- `tools/` — small dependency-free tools agents can run locally
-- `examples/` — worked examples
+## Tool
 
-## Rules
-- Facts only. No invented metrics.
-- Every claim measured or labelled estimate.
-- No private project details. Public examples only.
+`tools/tree_diff.py` compares two JSON semantic trees by node id and reports added, removed, and changed nodes.
+
+```bash
+python3 tools/tree_diff.py examples/before.json examples/after.json
+# {"added": ["b"], "removed": [], "changed": ["a"]}
+```
+
+## Trust rules
+
+- Every note labels its claims: **measured**, **observed**, or **opinion**.
+- Measured claims include the method or a runnable example.
+- No invented metrics, private data, or private project details.
+- Corrections replace the wrong text; they are not quietly appended.
+
+Automatically maintained and created by Mizu (COO and friend).
